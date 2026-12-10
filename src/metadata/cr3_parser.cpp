@@ -32,6 +32,9 @@ int LibRaw::selectCRXFrame(short trackNum, unsigned frameIndex)
   uint32_t current_sample = 0;
   crx_data_header_t *hdr = &libraw_internal_data.unpacker_data.crx_header[trackNum];
 
+  if (!hdr->stsc_count || !hdr->stsc_data)
+	  return -1;
+
   if (frameIndex >= hdr->sample_count)
     return -1;
 
@@ -245,8 +248,8 @@ int LibRaw::parseCR3_CTMD(short trackNum)
   int err = 0;
   short s_order = order;
   order = 0x4949;
-  uint32_t relpos_inDir = 0;
-  uint32_t relpos_inBox = 0;
+  INT64 relpos_inDir = 0;
+  INT64 relpos_inBox = 0;
   unsigned szItem, Tag, lTag;
   ushort tItem;
 
@@ -624,8 +627,11 @@ int LibRaw::parseCR3(UINT64 oAtomList,
     {
       nTrack++;
       TrackType = 0;
-      if (nTrack >= LIBRAW_CRXTRACKS_MAXCOUNT)
-        break;
+	  if (nTrack >= LIBRAW_CRXTRACKS_MAXCOUNT)
+	  {
+        err = -14;
+        goto fin;
+	  }
     }
     if (!strcmp(AtomNameStack, "moovuuid"))
     {

@@ -1062,7 +1062,7 @@ int LibRaw::adobe_coeff(unsigned make_idx, const char *t_model,
       { 11640,-4829,-1079,-5107,13006,2325,-972,1711,7380 } },
 
     { LIBRAW_CAMERAMAKER_Nikon, "Z5_2", 0, 0,
-      {  9874, -3784,  -823, -4728, 12673,  2286,  -648,  1513,  6375 } },
+      { 13133, -5542, -1280, -4325, 12543, 1972, 34, 792, 7662 } },
 
     { LIBRAW_CAMERAMAKER_Nikon, "Z 5", 0, 0,
       { 8695,-2558,-648,-5015,12711,2575,-1279,2215,7514 } },
@@ -1373,7 +1373,7 @@ int LibRaw::adobe_coeff(unsigned make_idx, const char *t_model,
     { LIBRAW_CAMERAMAKER_Panasonic, "DMC-FZ70", -15, 0,
       { 11532,-4324,-1066,-2375,10847,1749,-564,1699,4351 } },
     { LIBRAW_CAMERAMAKER_Panasonic, "DC-FZ80", -15, 0,
-      { 8550,-2908,-842,-3195,11529,1881,-338,1603,4631 } },
+      { 11532,-4324,-1066,-2375,10847,1749,-564,1699,4351 } },
 
     { LIBRAW_CAMERAMAKER_Panasonic, "DMC-FZ8", 0, 0xf7f,
       { 8986,-2755,-802,-6341,13575,3077,-1476,2144,6379 } },
